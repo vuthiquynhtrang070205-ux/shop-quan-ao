@@ -1,0 +1,573 @@
+
+/* =================================
+   CÀI ĐẶT CHUNG
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    color: #333;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    background: #fff;
+    box-shadow: 0 2px 10px #ddd;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 75px;
+    gap: 20px;
+}
+
+.logo {
+    color: #d6336c;
+    font-size: 25px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #333;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #d6336c;
+}
+
+/* =================================
+   BANNER
+================================= */
+
+.hero {
+    min-height: 350px;
+    background: linear-gradient(120deg, #fce4ec, #f8bbd0);
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.hero .container {
+    padding: 65px 0;
+}
+
+.hero h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: #9c1749;
+}
+
+.hero p {
+    margin-bottom: 25px;
+}
+
+/* =================================
+   BUTTON
+================================= */
+
+.btn {
+    display: inline-block;
+    background: #d6336c;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #a61e50;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.btn-gray {
+    background: #777;
+}
+
+/* =================================
+   SẢN PHẨM
+================================= */
+
+section {
+    padding: 35px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+#searchProduct {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 25px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+    text-align: center;
+}
+
+.product-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product-card h3 {
+    margin: 12px 0;
+}
+
+.product-card .price {
+    color: #d6336c;
+}
+
+.product-card p {
+    margin-bottom: 10px;
+}
+
+/* =================================
+   GIỎ HÀNG
+================================= */
+
+.cart-section {
+    background: white;
+    padding: 30px;
+    margin: 35px 0;
+    border-radius: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+
+.cart-item button {
+    padding: 6px 12px;
+    border: none;
+    background: #eee;
+    border-radius: 4px;
+}
+
+.checkout {
+    display: grid;
+    gap: 12px;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+.checkout input,
+.admin-form input,
+.admin-form select {
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    width: 100%;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #222;
+    color: white;
+}
+
+/* =================================
+   ADMIN LOGIN
+================================= */
+
+.admin-body {
+    background: #f1f3f8;
+    min-height: 100vh;
+}
+
+.login-box {
+    width: 350px;
+    max-width: 90%;
+    margin: 100px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px #ccc;
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.login-box .btn {
+    width: 100%;
+}
+
+#loginError {
+    color: red;
+    margin-top: 15px;
+}
+
+/* =================================
+   ADMIN LAYOUT
+================================= */
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 240px;
+    background: #252a40;
+    color: white;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #ff8bb4;
+}
+
+.sidebar button,
+.sidebar a {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    text-align: left;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.sidebar button:hover,
+.sidebar a:hover {
+    background: #414967;
+}
+
+.admin-content {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+.admin-section h1 {
+    margin-bottom: 25px;
+    color: #252a40;
+}
+
+/* =================================
+   THỐNG KÊ
+================================= */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px #ddd;
+    border-left: 5px solid #d6336c;
+}
+
+.stat-card p {
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    color: #d6336c;
+}
+
+/* =================================
+   FORM ADMIN
+================================= */
+
+.admin-form {
+    background: white;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* =================================
+   TABLE
+================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #252a40;
+    color: white;
+}
+
+td button {
+    border: none;
+    padding: 7px 12px;
+    background: #2675d8;
+    color: white;
+    border-radius: 4px;
+    margin: 2px;
+}
+
+td button.danger {
+    background: #dc3545;
+}
+
+td select {
+    padding: 7px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.table-image {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .nav {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .admin-content {
+        padding: 15px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   BIỂU ĐỒ DOANH THU
+================================= */
+
+.chart-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.chart-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    min-width: 0;
+}
+
+.chart-card h2,
+.payment-card h2 {
+    font-size: 19px;
+    color: #252a40;
+    margin-bottom: 10px;
+}
+
+.chart-card p {
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.chart-card canvas {
+    width: 100% !important;
+    max-height: 300px;
+}
+
+/* =================================
+   BẢNG THANH TOÁN
+================================= */
+
+.payment-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+}
+
+.payment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.payment-summary > div {
+    background: #fff3f7;
+    padding: 20px;
+    border-radius: 9px;
+    border-left: 4px solid #d6336c;
+}
+
+.payment-summary p {
+    color: #777;
+    margin-bottom: 12px;
+}
+
+.payment-summary h3 {
+    color: #d6336c;
+    font-size: 22px;
+}
+
+.paid {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.unpaid {
+    color: #dc3545;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {
+    .chart-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-summary {
+        grid-template-columns: 1fr;
+    }
+}

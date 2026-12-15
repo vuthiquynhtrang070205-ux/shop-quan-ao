@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store - Shop quần áo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container nav">
+        <h1 class="logo">FASHION STORE</h1>
+        <nav>
+            <a href="index.html">Trang chủ</a>
+            <a href="#products">Sản phẩm</a>
+            <a href="#cart">Giỏ hàng</a>
+            <a href="admin.html">Quản trị</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h2>THỜI TRANG PHONG CÁCH</h2>
+        <p>Khám phá bộ sưu tập mới nhất của chúng tôi</p>
+        <a href="#products" class="btn">MUA SẮM NGAY</a>
+    </div>
+</section>
+
+<section id="cart" class="cart-section">
+    <h2 class="section-title">GIỎ HÀNG</h2>
+
+    <div id="cartList"></div>
+
+    <h3>
+        Tổng tiền:
+        <span id="cartTotal">0đ</span>
+    </h3>
+
+    <h2 class="section-title">THÔNG TIN THANH TOÁN</h2>
+
+    <div class="checkout">
+
+        <input
+            type="text"
+            id="customerName"
+            placeholder="Tên khách hàng"
+            required
+        >
+
+        <input
+            type="tel"
+            id="customerPhone"
+            placeholder="Số điện thoại"
+            required
+        >
+
+        <input
+            type="text"
+            id="customerAddress"
+            placeholder="Địa chỉ nhận hàng"
+            required
+        >
+
+        <select id="paymentMethod">
+            <option value="COD">
+                Thanh toán khi nhận hàng (COD)
+            </option>
+
+            <option value="Chuyển khoản">
+                Chuyển khoản ngân hàng
+            </option>
+
+            <option value="Tiền mặt">
+                Thanh toán tiền mặt tại shop
+            </option>
+        </select>
+
+        <button
+            type="button"
+            class="btn"
+            onclick="checkout()"
+        >
+            XÁC NHẬN ĐẶT HÀNG
+        </button>
+
+    </div>
+</section>
+
+
+<main class="container">
+    <section id="products">
+        <h2 class="section-title">SẢN PHẨM MỚI NHẤT</h2>
+
+        <input
+            type="text"
+            id="searchProduct"
+            placeholder="Tìm kiếm sản phẩm..."
+        >
+
+        <div id="productList" class="product-grid"></div>
+    </section>
+
+    <section id="cart" class="cart-section">
+        <h2 class="section-title">GIỎ HÀNG</h2>
+        <div id="cartList"></div>
+
+        <h3>
+            Tổng tiền:
+            <span id="cartTotal">0đ</span>
+        </h3>
+
+        <div class="checkout">
+
+<div class="checkout">
+    <input id="customerName" placeholder="Tên khách hàng">
+    <input id="customerPhone" placeholder="Số điện thoại">
+    <input id="customerAddress" placeholder="Địa chỉ nhận hàng">
+
+    <select id="paymentMethod">
+        <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+        <option value="Chuyển khoản">Chuyển khoản ngân hàng</option>
+        <option value="Tiền mặt">Thanh toán tiền mặt tại shop</option>
+    </select>
+
+    <button class="btn" onclick="checkout()">
+        XÁC NHẬN THANH TOÁN
+    </button>
+</div>
+
+            <input id="customerName" placeholder="Tên khách hàng">
+            <input id="customerPhone" placeholder="Số điện thoại">
+            <input id="customerAddress" placeholder="Địa chỉ nhận hàng">
+            <button class="btn" onclick="checkout()">
+                ĐẶT HÀNG
+            </button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>© 2026 FASHION STORE - Thời trang của bạn</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

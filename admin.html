@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Fashion Store</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+
+<div id="loginBox" class="login-box">
+    <h2>ĐĂNG NHẬP ADMIN</h2>
+    <input id="adminUser" placeholder="Tên đăng nhập">
+    <input id="adminPass" type="password" placeholder="Mật khẩu">
+    <button class="btn" onclick="adminLogin()">Đăng nhập</button>
+    <p id="loginError"></p>
+</div>
+
+<div id="adminPanel" class="admin-layout" hidden>
+
+    <aside class="sidebar">
+        <h2>FASHION ADMIN</h2>
+        <button onclick="showSection('dashboard')">Tổng quan</button>
+        <button onclick="showSection('products')">Quản lý sản phẩm</button>
+        <button onclick="showSection('stock')">Quản lý kho</button>
+        <button onclick="showSection('orders')">Quản lý đơn hàng</button>
+        <button onclick="adminLogout()">Đăng xuất</button>
+        <a href="index.html">Xem trang bán hàng</a>
+    </aside>
+
+    <main class="admin-content">
+
+        <section id="dashboard" class="admin-section">
+
+<section id="dashboard" class="admin-section">
+    <h1>TỔNG QUAN KINH DOANH</h1>
+
+    <!-- Thống kê -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <p>Tổng sản phẩm</p>
+            <h2 id="totalProducts">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Tổng đơn hàng</p>
+            <h2 id="totalOrders">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Doanh thu đã thanh toán</p>
+            <h2 id="totalRevenue">0đ</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Sản phẩm sắp hết</p>
+            <h2 id="lowStock">0</h2>
+        </div>
+    </div>
+
+    <!-- Biểu đồ doanh thu -->
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h2>BIỂU ĐỒ DOANH THU</h2>
+            <p>Doanh thu theo từng ngày</p>
+            <canvas id="revenueChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h2>BIỂU ĐỒ NHẬP - XUẤT KHO</h2>
+            <p>Số lượng hàng nhập và xuất</p>
+            <canvas id="stockChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Bảng thanh toán -->
+    <div class="payment-card">
+        <h2>THỐNG KÊ THANH TOÁN</h2>
+
+        <div class="payment-summary">
+            <div>
+                <p>Tổng tiền đơn hàng</p>
+                <h3 id="paymentTotal">0đ</h3>
+            </div>
+
+            <div>
+                <p>Đã thanh toán</p>
+                <h3 id="paymentPaid">0đ</h3>
+            </div>
+
+            <div>
+                <p>Chưa thanh toán</p>
+                <h3 id="paymentUnpaid">0đ</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Đơn hàng mới -->
+    <div class="payment-card">
+        <h2>CHI TIẾT THANH TOÁN</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Khách hàng</th>
+                        <th>Tổng tiền</th>
+                        <th>Phương thức</th>
+                        <th>Thanh toán</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentList"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+            <h1>TỔNG QUAN KINH DOANH</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <p>Tổng sản phẩm</p>
+                    <h2 id="totalProducts">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Tổng đơn hàng</p>
+                    <h2 id="totalOrders">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Doanh thu</p>
+                    <h2 id="totalRevenue">0đ</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Sản phẩm sắp hết</p>
+                    <h2 id="lowStock">0</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="admin-section" hidden>
+            <h1>QUẢN LÝ SẢN PHẨM</h1>
+
+            <form id="productForm" class="admin-form">
+                <input type="hidden" id="productId">
+
+                <input id="productName" placeholder="Tên sản phẩm" required>
+
+                <input id="productCategory" placeholder="Danh mục" required>
+
+                <input id="productPrice" type="number"
+                       min="0" placeholder="Giá bán" required>
+
+                <input id="productStock" type="number"
+                       min="0" placeholder="Số lượng tồn" required>
+
+                <input id="productImage" type="text"
+                       placeholder="Đường dẫn hình ảnh (URL)">
+
+                <button class="btn" type="submit">
+                    LƯU SẢN PHẨM
+                </button>
+
+                <button class="btn btn-gray" type="button"
+                        onclick="resetProductForm()">
+                    LÀM MỚI
+                </button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Danh mục</th>
+                            <th>Giá</th>
+                            <th>Tồn kho</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminProductList"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="stock" class="admin-section" hidden>
+            <h1>QUẢN LÝ NHẬP XUẤT KHO</h1>
+
+            <form id="stockForm" class="admin-form">
+                <select id="stockProduct" required>
+                    <option value="">Chọn sản phẩm</option>
+                </select>
+
+                <select id="stockType">
+                    <option value="import">Nhập kho</option>
+                    <option value="export">Xuất kho</option>
+                </select>
+
+                <input id="stockQuantity" type="number"
+                       min="1" placeholder="Số lượng" required>
+
+                <input id="stockNote" placeholder="Ghi chú">
+
+                <button class="btn" type="submit">
+                    CẬP NHẬT KHO
+                </button>
+            </form>
+
+            <h2>LỊCH SỬ NHẬP XUẤT KHO</h2>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Thời gian</th>
+                            <th>Sản phẩm</th>
+                            <th>Loại</th>
+                            <th>Số lượng</th>
+                            <th>Ghi chú</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stockHistory"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="orders" class="admin-section" hidden>
+            <h1>QUẢN LÝ ĐƠN HÀNG</h1>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Số điện thoại</th>
+                            <th>Sản phẩm</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminOrderList"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
