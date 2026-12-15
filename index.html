@@ -4,146 +4,521 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fashion Store - Shop quần áo</title>
+
+    <title>FASHION STORE | Cửa hàng thời trang</title>
+
+    <meta name="description" content="Fashion Store - Khám phá phong cách thời trang mới nhất.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="app.js" defer></script>
 </head>
-<body>
 
-<header class="header">
-    <div class="container nav">
-        <h1 class="logo">FASHION STORE</h1>
-        <nav>
-            <a href="index.html">Trang chủ</a>
+<body data-page="store">
+
+    <!-- HEADER -->
+    <header class="site-header">
+
+        <a href="index.html" class="brand">
+            FASHION<span>STORE.</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="#home">Trang chủ</a>
             <a href="#products">Sản phẩm</a>
-            <a href="#cart">Giỏ hàng</a>
-            <a href="admin.html">Quản trị</a>
+            <a href="#about">Giới thiệu</a>
+            <a href="#contact">Liên hệ</a>
         </nav>
-    </div>
-</header>
 
-<section class="hero">
-    <div class="container">
-        <h2>THỜI TRANG PHONG CÁCH</h2>
-        <p>Khám phá bộ sưu tập mới nhất của chúng tôi</p>
-        <a href="#products" class="btn">MUA SẮM NGAY</a>
-    </div>
-</section>
+        <div class="header-actions">
 
-<section id="cart" class="cart-section">
-    <h2 class="section-title">GIỎ HÀNG</h2>
+            <a href="#cart" class="cart-button">
+                <span>🛍</span>
+                Giỏ hàng
+                <span class="cart-badge" id="cart-count">0</span>
+            </a>
 
-    <div id="cartList"></div>
+            <a href="admin.html" class="admin-link">
+                Quản trị
+            </a>
 
-    <h3>
-        Tổng tiền:
-        <span id="cartTotal">0đ</span>
-    </h3>
-
-    <h2 class="section-title">THÔNG TIN THANH TOÁN</h2>
-
-    <div class="checkout">
-
-        <input
-            type="text"
-            id="customerName"
-            placeholder="Tên khách hàng"
-            required
-        >
-
-        <input
-            type="tel"
-            id="customerPhone"
-            placeholder="Số điện thoại"
-            required
-        >
-
-        <input
-            type="text"
-            id="customerAddress"
-            placeholder="Địa chỉ nhận hàng"
-            required
-        >
-
-        <select id="paymentMethod">
-            <option value="COD">
-                Thanh toán khi nhận hàng (COD)
-            </option>
-
-            <option value="Chuyển khoản">
-                Chuyển khoản ngân hàng
-            </option>
-
-            <option value="Tiền mặt">
-                Thanh toán tiền mặt tại shop
-            </option>
-        </select>
-
-        <button
-            type="button"
-            class="btn"
-            onclick="checkout()"
-        >
-            XÁC NHẬN ĐẶT HÀNG
-        </button>
-
-    </div>
-</section>
-
-
-<main class="container">
-    <section id="products">
-        <h2 class="section-title">SẢN PHẨM MỚI NHẤT</h2>
-
-        <input
-            type="text"
-            id="searchProduct"
-            placeholder="Tìm kiếm sản phẩm..."
-        >
-
-        <div id="productList" class="product-grid"></div>
-    </section>
-
-    <section id="cart" class="cart-section">
-        <h2 class="section-title">GIỎ HÀNG</h2>
-        <div id="cartList"></div>
-
-        <h3>
-            Tổng tiền:
-            <span id="cartTotal">0đ</span>
-        </h3>
-
-        <div class="checkout">
-
-<div class="checkout">
-    <input id="customerName" placeholder="Tên khách hàng">
-    <input id="customerPhone" placeholder="Số điện thoại">
-    <input id="customerAddress" placeholder="Địa chỉ nhận hàng">
-
-    <select id="paymentMethod">
-        <option value="COD">Thanh toán khi nhận hàng (COD)</option>
-        <option value="Chuyển khoản">Chuyển khoản ngân hàng</option>
-        <option value="Tiền mặt">Thanh toán tiền mặt tại shop</option>
-    </select>
-
-    <button class="btn" onclick="checkout()">
-        XÁC NHẬN THANH TOÁN
-    </button>
-</div>
-
-            <input id="customerName" placeholder="Tên khách hàng">
-            <input id="customerPhone" placeholder="Số điện thoại">
-            <input id="customerAddress" placeholder="Địa chỉ nhận hàng">
-            <button class="btn" onclick="checkout()">
-                ĐẶT HÀNG
-            </button>
         </div>
+
+    </header>
+
+
+    <!-- HERO BANNER -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                ✨ NEW COLLECTION 2026
+            </span>
+
+            <h1>
+                Khám phá phong cách
+                <span>của riêng bạn.</span>
+            </h1>
+
+            <p>
+                Thời trang không chỉ là trang phục,
+                mà còn là cách bạn thể hiện cá tính.
+                Cùng Fashion Store tạo nên phong cách riêng.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="#products" class="btn-primary">
+                    MUA SẮM NGAY →
+                </a>
+
+                <a href="#about" class="btn-outline">
+                    Khám phá thêm
+                </a>
+
+            </div>
+
+            <div class="hero-statistics">
+
+                <div>
+                    <strong>500+</strong>
+                    <span>Sản phẩm</span>
+                </div>
+
+                <div>
+                    <strong>2.5K+</strong>
+                    <span>Khách hàng</span>
+                </div>
+
+                <div>
+                    <strong>100%</strong>
+                    <span>Chất lượng</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1000"
+                alt="Bộ sưu tập thời trang"
+            >
+
+            <div class="floating-card">
+                <span>NEW ARRIVAL</span>
+                <strong>Spring Collection</strong>
+                <small>Khám phá ngay bộ sưu tập mới</small>
+            </div>
+
+        </div>
+
     </section>
-</main>
 
-<footer>
-    <p>© 2026 FASHION STORE - Thời trang của bạn</p>
-</footer>
 
-<script src="app.js"></script>
+    <!-- CATEGORY -->
+    <section class="category-section container">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">OUR COLLECTION</span>
+                <h2>Danh mục nổi bật</h2>
+            </div>
+        </div>
+
+        <div class="category-grid">
+
+            <a href="#products" class="category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600"
+                    alt="Thời trang nữ"
+                >
+                <div>
+                    <h3>Thời trang nữ</h3>
+                    <span>Khám phá →</span>
+                </div>
+            </a>
+
+            <a href="#products" class="category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=600"
+                    alt="Trang phục phong cách"
+                >
+                <div>
+                    <h3>Phong cách trẻ</h3>
+                    <span>Khám phá →</span>
+                </div>
+            </a>
+
+            <a href="#products" class="category-card">
+                <img
+                    src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"
+                    alt="Phụ kiện thời trang"
+                >
+                <div>
+                    <h3>Phụ kiện</h3>
+                    <span>Khám phá →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+    <section class="products-section container" id="products">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">FASHION PICKS</span>
+                <h2>Sản phẩm nổi bật</h2>
+                <p>Những thiết kế được yêu thích tại Fashion Store.</p>
+            </div>
+
+            <a href="#products" class="view-all">
+                Xem tất cả →
+            </a>
+
+        </div>
+
+        <!-- Sản phẩm được JavaScript hiển thị -->
+        <div class="product-grid" id="product-list">
+
+            <p>Đang tải sản phẩm...</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMOTION -->
+    <section class="promotion-section container">
+
+        <div class="promotion-content">
+
+            <span>ƯU ĐÃI ĐẶC BIỆT</span>
+
+            <h2>
+                Làm mới tủ đồ,
+                <br>
+                làm mới phong cách.
+            </h2>
+
+            <p>
+                Khám phá những sản phẩm thời trang
+                mới nhất tại Fashion Store.
+            </p>
+
+            <a href="#products" class="btn-primary">
+                MUA NGAY →
+            </a>
+
+        </div>
+
+        <div class="promotion-image">
+            <img
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800"
+                alt="Bộ sưu tập thời trang"
+            >
+        </div>
+
+    </section>
+
+
+    <!-- CART -->
+    <section class="cart-section container" id="cart">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="section-label">YOUR SHOPPING</span>
+                <h2>Giỏ hàng của bạn</h2>
+                <p>Kiểm tra sản phẩm trước khi đặt hàng.</p>
+            </div>
+
+        </div>
+
+        <div class="cart-panel">
+
+            <div class="table-responsive">
+
+                <table class="cart-table">
+
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Đơn giá</th>
+                            <th>Số lượng</th>
+                            <th>Thành tiền</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cart-items">
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                Giỏ hàng đang trống.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="cart-bottom">
+
+                <a href="#products" class="continue-shopping">
+                    ← Tiếp tục mua sắm
+                </a>
+
+                <div class="cart-total">
+
+                    <span>Tổng thanh toán</span>
+
+                    <strong id="cart-total">
+                        0đ
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CHECKOUT -->
+    <section class="checkout-section container">
+
+        <div class="checkout-panel">
+
+            <div class="checkout-heading">
+
+                <span class="section-label">CHECKOUT</span>
+
+                <h2>Thông tin thanh toán</h2>
+
+                <p>
+                    Vui lòng điền đầy đủ thông tin để hoàn tất đơn hàng.
+                </p>
+
+            </div>
+
+            <form id="checkout-form" class="checkout-form">
+
+                <div class="form-group">
+
+                    <label for="customer-name">
+                        Họ và tên *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customer-name"
+                        name="name"
+                        placeholder="Nhập họ và tên"
+                        required
+                        maxlength="80"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="customer-phone">
+                        Số điện thoại *
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="customer-phone"
+                        name="phone"
+                        placeholder="Nhập số điện thoại"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group full-width">
+
+                    <label for="customer-address">
+                        Địa chỉ nhận hàng *
+                    </label>
+
+                    <textarea
+                        id="customer-address"
+                        name="address"
+                        rows="4"
+                        placeholder="Nhập địa chỉ nhận hàng"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="payment">
+                        Phương thức thanh toán
+                    </label>
+
+                    <select id="payment" name="payment">
+
+                        <option value="COD">
+                            Thanh toán khi nhận hàng
+                        </option>
+
+                        <option value="BANK">
+                            Chuyển khoản ngân hàng
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="order-note">
+                        Ghi chú
+                    </label>
+
+                    <input
+                        type="text"
+                        id="order-note"
+                        placeholder="Ghi chú cho cửa hàng"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="checkout-button full-width"
+                >
+                    XÁC NHẬN ĐẶT HÀNG →
+                </button>
+
+            </form>
+
+            <p class="checkout-note">
+                🔒 Thông tin đơn hàng được sử dụng để xử lý giao dịch.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about">
+
+        <div class="container about-content">
+
+            <span class="section-label">ABOUT FASHION STORE</span>
+
+            <h2>
+                Mang phong cách riêng
+                đến gần hơn với bạn.
+            </h2>
+
+            <p>
+                Fashion Store hướng đến những sản phẩm thời trang
+                hiện đại, trẻ trung và tiện dụng.
+                Chúng tôi mong muốn giúp khách hàng tự tin
+                thể hiện cá tính trong cuộc sống hằng ngày.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+
+        <div class="container footer-grid">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="brand">
+                    FASHION<span>STORE.</span>
+                </a>
+
+                <p>
+                    Khám phá phong cách của bạn.
+                    Tự tin thể hiện cá tính mỗi ngày.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Liên kết</h3>
+
+                <a href="#home">Trang chủ</a>
+                <a href="#products">Sản phẩm</a>
+                <a href="#about">Giới thiệu</a>
+                <a href="#cart">Giỏ hàng</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Hỗ trợ</h3>
+
+                <a href="#contact">Chính sách mua hàng</a>
+                <a href="#contact">Chính sách đổi trả</a>
+                <a href="#contact">Hướng dẫn thanh toán</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>Thông tin liên hệ</h3>
+
+                <p>📍 Việt Nam</p>
+                <p>📞 0900 000 000</p>
+                <p>✉ fashionstore@gmail.com</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Fashion Store. All Rights Reserved.
+        </div>
+
+    </footer>
+
+
+    <!-- TOAST MESSAGE -->
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
 </body>
 </html>

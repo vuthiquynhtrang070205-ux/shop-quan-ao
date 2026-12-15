@@ -4,257 +4,2267 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Fashion Store</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="admin-body">
+    <title>Fashion Store - Admin Dashboard</title>
 
-<div id="loginBox" class="login-box">
-    <h2>ĐĂNG NHẬP ADMIN</h2>
-    <input id="adminUser" placeholder="Tên đăng nhập">
-    <input id="adminPass" type="password" placeholder="Mật khẩu">
-    <button class="btn" onclick="adminLogin()">Đăng nhập</button>
-    <p id="loginError"></p>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1677e8;
+            --primary-dark: #0959bd;
+            --light-blue: #eaf4ff;
+            --background: #f4f7fb;
+            --white: #fff;
+            --text: #172b4d;
+            --muted: #718096;
+            --border: #e5edf5;
+            --green: #16a36a;
+            --red: #e5484d;
+            --orange: #ed9b28;
+            --shadow: 0 5px 20px rgba(25, 85, 150, .07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* LOGIN */
+
+        #login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #dceeff, #f8fbff);
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 45px rgba(25, 85, 150, .12);
+        }
+
+        .login-logo {
+            text-align: center;
+            color: var(--primary);
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .login-description {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        .login-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        #login-error {
+            color: var(--red);
+            font-size: 13px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        /* ADMIN LAYOUT */
+
+        #admin-screen {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background: white;
+            border-right: 1px solid var(--border);
+            padding: 25px 17px;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar-logo {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--primary);
+            padding: 0 12px 30px;
+        }
+
+        .sidebar-logo span {
+            color: var(--text);
+        }
+
+        .menu-label {
+            font-size: 11px;
+            color: #a0aec0;
+            font-weight: 700;
+            padding: 12px;
+            text-transform: uppercase;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            margin-bottom: 6px;
+            border-radius: 9px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: var(--light-blue);
+            color: var(--primary);
+        }
+
+        .menu-item .menu-icon {
+            font-size: 18px;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 25px 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 17px 22px;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+        }
+
+        .topbar h2 {
+            font-size: 19px;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--light-blue);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #fff0f0;
+            color: var(--red);
+            padding: 9px 13px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        /* PAGE */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .page-heading h1 {
+            font-size: 23px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-green {
+            background: var(--green);
+        }
+
+        .btn-red {
+            background: var(--red);
+        }
+
+        .btn-orange {
+            background: var(--orange);
+        }
+
+        .btn-gray {
+            background: #edf2f7;
+            color: #475569;
+        }
+
+        .btn-small {
+            padding: 7px 10px;
+            font-size: 11px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            background: white;
+            border-radius: 13px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px;
+        }
+
+        .stat-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            background: var(--light-blue);
+        }
+
+        .stat-card h3 {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .stat-card strong {
+            display: block;
+            font-size: 24px;
+            margin-top: 7px;
+            overflow-wrap: anywhere;
+        }
+
+        /* PANEL */
+
+        .panel {
+            background: white;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 23px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .panel-header h3 {
+            font-size: 16px;
+        }
+
+        /* TABLE */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th {
+            text-align: left;
+            padding: 13px 12px;
+            background: #f7faff;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            vertical-align: middle;
+        }
+
+        td img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .status-green {
+            background: #e5f8ef;
+            color: #138451;
+        }
+
+        .status-orange {
+            background: #fff4df;
+            color: #b7791f;
+        }
+
+        .status-red {
+            background: #ffe8e8;
+            color: #d23a3a;
+        }
+
+        .status-blue {
+            background: #e6f2ff;
+            color: #1677e8;
+        }
+
+        /* FORMS */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+            background: #fbfdff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* SEARCH */
+
+        .search-input {
+            max-width: 300px;
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            outline: none;
+        }
+
+        /* CHART */
+
+        .chart-bars {
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 12px;
+            height: 220px;
+            padding: 20px 5px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .chart-column {
+            flex: 1;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: end;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chart-bar {
+            width: 65%;
+            min-height: 3px;
+            background: linear-gradient(180deg, #51a5ff, #1677e8);
+            border-radius: 7px 7px 0 0;
+            transition: .3s;
+        }
+
+        .chart-bar:hover {
+            opacity: .75;
+        }
+
+        .chart-column span {
+            font-size: 10px;
+            color: var(--muted);
+        }
+
+        .chart-column small {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(15, 35, 60, .5);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .close-modal {
+            border: none;
+            background: #edf2f7;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+        }
+
+        /* TOAST */
+
+        #admin-toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #123d68;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 9px;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: .3s;
+            pointer-events: none;
+            font-size: 13px;
+        }
+
+        #admin-toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 30px;
+            color: var(--muted);
+        }
+
+        .mobile-menu {
+            display: none;
+            border: none;
+            background: var(--light-blue);
+            color: var(--primary);
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 18px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: .3s;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .topbar {
+                padding: 13px;
+            }
+
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .admin-user span:not(.avatar) {
+                display: none;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-card strong {
+                font-size: 19px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page-heading h1 {
+                font-size: 19px;
+            }
+
+            .logout-btn {
+                padding: 8px;
+                font-size: 10px;
+            }
+
+            .login-box {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================
+     1. LOGIN
+===================================== -->
+
+<div id="login-screen">
+
+    <div class="login-box">
+
+        <div class="login-logo">FASHION STORE</div>
+
+        <h2>Đăng nhập quản trị</h2>
+
+        <p class="login-description">
+            Đăng nhập để quản lý cửa hàng của bạn
+        </p>
+
+        <form id="login-form">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Tên đăng nhập"
+                autocomplete="username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Mật khẩu"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit" class="login-btn">
+                ĐĂNG NHẬP
+            </button>
+
+        </form>
+
+        <div id="login-error"></div>
+
+        <p style="font-size:11px;color:#999;text-align:center;margin-top:20px;">
+            Tài khoản demo: admin | Mật khẩu: 123456
+        </p>
+
+    </div>
+
 </div>
 
-<div id="adminPanel" class="admin-layout" hidden>
 
-    <aside class="sidebar">
-        <h2>FASHION ADMIN</h2>
-        <button onclick="showSection('dashboard')">Tổng quan</button>
-        <button onclick="showSection('products')">Quản lý sản phẩm</button>
-        <button onclick="showSection('stock')">Quản lý kho</button>
-        <button onclick="showSection('orders')">Quản lý đơn hàng</button>
-        <button onclick="adminLogout()">Đăng xuất</button>
-        <a href="index.html">Xem trang bán hàng</a>
+<!-- =====================================
+     2. ADMIN DASHBOARD
+===================================== -->
+
+<div id="admin-screen">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            FASHION<span>STORE</span>
+        </div>
+
+        <div class="menu-label">Tổng quan</div>
+
+        <div class="menu-item active" data-page="dashboard">
+            <span class="menu-icon">📊</span>
+            Dashboard
+        </div>
+
+        <div class="menu-label">Quản lý cửa hàng</div>
+
+        <div class="menu-item" data-page="products">
+            <span class="menu-icon">👗</span>
+            Sản phẩm
+        </div>
+
+        <div class="menu-item" data-page="inventory">
+            <span class="menu-icon">📦</span>
+            Nhập / Xuất kho
+        </div>
+
+        <div class="menu-item" data-page="orders">
+            <span class="menu-icon">🛒</span>
+            Đơn hàng
+        </div>
+
+        <div class="menu-label">Hệ thống</div>
+
+        <div class="menu-item" data-page="revenue">
+            <span class="menu-icon">💰</span>
+            Thống kê doanh thu
+        </div>
+
+        <div class="menu-item" id="view-store">
+            <span class="menu-icon">🌐</span>
+            Xem cửa hàng
+        </div>
+
     </aside>
 
-    <main class="admin-content">
 
-        <section id="dashboard" class="admin-section">
+    <!-- MAIN CONTENT -->
 
-<section id="dashboard" class="admin-section">
-    <h1>TỔNG QUAN KINH DOANH</h1>
+    <main class="main-content">
 
-    <!-- Thống kê -->
-    <div class="stats-grid">
-        <div class="stat-card">
-            <p>Tổng sản phẩm</p>
-            <h2 id="totalProducts">0</h2>
-        </div>
+        <header class="topbar">
 
-        <div class="stat-card">
-            <p>Tổng đơn hàng</p>
-            <h2 id="totalOrders">0</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Doanh thu đã thanh toán</p>
-            <h2 id="totalRevenue">0đ</h2>
-        </div>
-
-        <div class="stat-card">
-            <p>Sản phẩm sắp hết</p>
-            <h2 id="lowStock">0</h2>
-        </div>
-    </div>
-
-    <!-- Biểu đồ doanh thu -->
-    <div class="chart-grid">
-        <div class="chart-card">
-            <h2>BIỂU ĐỒ DOANH THU</h2>
-            <p>Doanh thu theo từng ngày</p>
-            <canvas id="revenueChart"></canvas>
-        </div>
-
-        <div class="chart-card">
-            <h2>BIỂU ĐỒ NHẬP - XUẤT KHO</h2>
-            <p>Số lượng hàng nhập và xuất</p>
-            <canvas id="stockChart"></canvas>
-        </div>
-    </div>
-
-    <!-- Bảng thanh toán -->
-    <div class="payment-card">
-        <h2>THỐNG KÊ THANH TOÁN</h2>
-
-        <div class="payment-summary">
-            <div>
-                <p>Tổng tiền đơn hàng</p>
-                <h3 id="paymentTotal">0đ</h3>
+            <div style="display:flex;align-items:center;gap:12px;">
+                <button class="mobile-menu" id="mobile-menu">☰</button>
+                <h2 id="page-title">Tổng quan</h2>
             </div>
 
-            <div>
-                <p>Đã thanh toán</p>
-                <h3 id="paymentPaid">0đ</h3>
+            <div class="admin-user">
+                <div class="avatar">A</div>
+                <span>Administrator</span>
+
+                <button class="logout-btn" id="logout-btn">
+                    Đăng xuất
+                </button>
             </div>
 
-            <div>
-                <p>Chưa thanh toán</p>
-                <h3 id="paymentUnpaid">0đ</h3>
+        </header>
+
+
+        <!-- =================================
+             DASHBOARD
+        ================================== -->
+
+        <section class="page active" id="page-dashboard">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Xin chào, Admin!</h1>
+                    <p>Đây là tổng quan hoạt động cửa hàng.</p>
+                </div>
             </div>
-        </div>
-    </div>
-
-    <!-- Đơn hàng mới -->
-    <div class="payment-card">
-        <h2>CHI TIẾT THANH TOÁN</h2>
-
-        <div class="table-wrapper">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Mã đơn</th>
-                        <th>Khách hàng</th>
-                        <th>Tổng tiền</th>
-                        <th>Phương thức</th>
-                        <th>Thanh toán</th>
-                    </tr>
-                </thead>
-                <tbody id="paymentList"></tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-            <h1>TỔNG QUAN KINH DOANH</h1>
 
             <div class="stats-grid">
+
                 <div class="stat-card">
-                    <p>Tổng sản phẩm</p>
-                    <h2 id="totalProducts">0</h2>
+                    <div class="stat-top">
+                        <h3>Tổng sản phẩm</h3>
+                        <div class="stat-icon">👗</div>
+                    </div>
+                    <strong id="stat-products">0</strong>
                 </div>
 
                 <div class="stat-card">
-                    <p>Tổng đơn hàng</p>
-                    <h2 id="totalOrders">0</h2>
+                    <div class="stat-top">
+                        <h3>Tổng đơn hàng</h3>
+                        <div class="stat-icon">🛍️</div>
+                    </div>
+                    <strong id="stat-orders">0</strong>
                 </div>
 
                 <div class="stat-card">
-                    <p>Doanh thu</p>
-                    <h2 id="totalRevenue">0đ</h2>
+                    <div class="stat-top">
+                        <h3>Tổng tồn kho</h3>
+                        <div class="stat-icon">📦</div>
+                    </div>
+                    <strong id="stat-stock">0</strong>
                 </div>
 
                 <div class="stat-card">
-                    <p>Sản phẩm sắp hết</p>
-                    <h2 id="lowStock">0</h2>
+                    <div class="stat-top">
+                        <h3>Doanh thu đơn hàng</h3>
+                        <div class="stat-icon">💰</div>
+                    </div>
+                    <strong id="stat-revenue">0đ</strong>
                 </div>
+
             </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Đơn hàng gần đây</h3>
+                    <button class="btn btn-small" onclick="showPage('orders')">
+                        Xem tất cả
+                    </button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày đặt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-orders"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Sản phẩm sắp hết hàng</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Giá</th>
+                                <th>Tồn kho</th>
+                            </tr>
+                        </thead>
+                        <tbody id="low-stock"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
         </section>
 
-        <section id="products" class="admin-section" hidden>
-            <h1>QUẢN LÝ SẢN PHẨM</h1>
 
-            <form id="productForm" class="admin-form">
-                <input type="hidden" id="productId">
+        <!-- =================================
+             PRODUCTS
+        ================================== -->
 
-                <input id="productName" placeholder="Tên sản phẩm" required>
+        <section class="page" id="page-products">
 
-                <input id="productCategory" placeholder="Danh mục" required>
+            <div class="page-heading">
+                <div>
+                    <h1>Quản lý sản phẩm</h1>
+                    <p>Thêm, sửa, xóa và quản lý sản phẩm.</p>
+                </div>
 
-                <input id="productPrice" type="number"
-                       min="0" placeholder="Giá bán" required>
-
-                <input id="productStock" type="number"
-                       min="0" placeholder="Số lượng tồn" required>
-
-                <input id="productImage" type="text"
-                       placeholder="Đường dẫn hình ảnh (URL)">
-
-                <button class="btn" type="submit">
-                    LƯU SẢN PHẨM
+                <button class="btn" id="add-product-btn">
+                    + Thêm sản phẩm
                 </button>
-
-                <button class="btn btn-gray" type="button"
-                        onclick="resetProductForm()">
-                    LÀM MỚI
-                </button>
-            </form>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Ảnh</th>
-                            <th>Tên sản phẩm</th>
-                            <th>Danh mục</th>
-                            <th>Giá</th>
-                            <th>Tồn kho</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminProductList"></tbody>
-                </table>
             </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Danh sách sản phẩm</h3>
+
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="product-search"
+                        placeholder="Tìm tên sản phẩm..."
+                    >
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="product-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
         </section>
 
-        <section id="stock" class="admin-section" hidden>
-            <h1>QUẢN LÝ NHẬP XUẤT KHO</h1>
 
-            <form id="stockForm" class="admin-form">
-                <select id="stockProduct" required>
-                    <option value="">Chọn sản phẩm</option>
-                </select>
+        <!-- =================================
+             INVENTORY
+        ================================== -->
 
-                <select id="stockType">
-                    <option value="import">Nhập kho</option>
-                    <option value="export">Xuất kho</option>
-                </select>
+        <section class="page" id="page-inventory">
 
-                <input id="stockQuantity" type="number"
-                       min="1" placeholder="Số lượng" required>
-
-                <input id="stockNote" placeholder="Ghi chú">
-
-                <button class="btn" type="submit">
-                    CẬP NHẬT KHO
-                </button>
-            </form>
-
-            <h2>LỊCH SỬ NHẬP XUẤT KHO</h2>
-
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Thời gian</th>
-                            <th>Sản phẩm</th>
-                            <th>Loại</th>
-                            <th>Số lượng</th>
-                            <th>Ghi chú</th>
-                        </tr>
-                    </thead>
-                    <tbody id="stockHistory"></tbody>
-                </table>
+            <div class="page-heading">
+                <div>
+                    <h1>Quản lý kho hàng</h1>
+                    <p>Nhập kho, xuất kho và theo dõi số lượng.</p>
+                </div>
             </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Tổng mặt hàng</h3>
+                    <strong id="inventory-products">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tổng số lượng tồn</h3>
+                    <strong id="inventory-stock">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Sắp hết hàng</h3>
+                    <strong id="inventory-low">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Hết hàng</h3>
+                    <strong id="inventory-empty">0</strong>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Thao tác kho hàng</h3>
+                </div>
+
+                <form id="inventory-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Chọn sản phẩm</label>
+                            <select id="inventory-product" required>
+                                <option value="">Chọn sản phẩm</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Loại thao tác</label>
+                            <select id="inventory-type" required>
+                                <option value="import">Nhập kho</option>
+                                <option value="export">Xuất kho</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số lượng</label>
+                            <input
+                                type="number"
+                                id="inventory-quantity"
+                                min="1"
+                                step="1"
+                                required
+                                placeholder="Nhập số lượng"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ghi chú</label>
+                            <input
+                                type="text"
+                                id="inventory-note"
+                                placeholder="Ghi chú nhập / xuất kho"
+                            >
+                        </div>
+
+                    </div>
+
+                    <button class="btn" type="submit">
+                        Xác nhận thao tác
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Tình trạng tồn kho</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>Tồn kho hiện tại</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventory-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Lịch sử nhập / xuất kho</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Thời gian</th>
+                                <th>Sản phẩm</th>
+                                <th>Loại</th>
+                                <th>Số lượng</th>
+                                <th>Ghi chú</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventory-history"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
         </section>
 
-        <section id="orders" class="admin-section" hidden>
-            <h1>QUẢN LÝ ĐƠN HÀNG</h1>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Mã đơn</th>
-                            <th>Khách hàng</th>
-                            <th>Số điện thoại</th>
-                            <th>Sản phẩm</th>
-                            <th>Tổng tiền</th>
-                            <th>Trạng thái</th>
-                            <th>Thao tác</th>
-                        </tr>
-                    </thead>
-                    <tbody id="adminOrderList"></tbody>
-                </table>
+        <!-- =================================
+             ORDERS
+        ================================== -->
+
+        <section class="page" id="page-orders">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Quản lý đơn hàng</h1>
+                    <p>Theo dõi và cập nhật trạng thái đơn hàng.</p>
+                </div>
             </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Danh sách đơn hàng</h3>
+
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="order-search"
+                        placeholder="Tìm mã đơn, tên khách..."
+                    >
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã đơn hàng</th>
+                                <th>Khách hàng</th>
+                                <th>Số điện thoại</th>
+                                <th>Tổng tiền</th>
+                                <th>Thanh toán</th>
+                                <th>Trạng thái</th>
+                                <th>Ngày đặt</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="order-table"></tbody>
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================
+             REVENUE
+        ================================== -->
+
+        <section class="page" id="page-revenue">
+
+            <div class="page-heading">
+                <div>
+                    <h1>Thống kê doanh thu</h1>
+                    <p>Theo dõi kết quả kinh doanh cửa hàng.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <h3>Tổng giá trị đơn không bị hủy</h3>
+                    <strong id="revenue-total">0đ</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Doanh thu đơn đã giao</h3>
+                    <strong id="revenue-delivered">0đ</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Đơn đã giao</h3>
+                    <strong id="revenue-count">0</strong>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Đơn bị hủy</h3>
+                    <strong id="revenue-cancelled">0</strong>
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Biểu đồ giá trị đơn hàng 7 ngày gần nhất</h3>
+                </div>
+
+                <div class="chart-bars" id="revenue-chart"></div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h3>Chi tiết đơn hàng</h3>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Mã đơn</th>
+                                <th>Khách hàng</th>
+                                <th>Ngày đặt</th>
+                                <th>Trạng thái</th>
+                                <th>Giá trị</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="revenue-table"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
         </section>
 
     </main>
+
 </div>
 
-<script src="app.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="app.js"></script>
+
+<!-- =====================================
+     MODAL SẢN PHẨM
+===================================== -->
+
+<div class="modal" id="product-modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3 id="modal-title">Thêm sản phẩm</h3>
+            <button class="close-modal" id="close-modal">×</button>
+        </div>
+
+        <form id="product-form">
+
+            <input type="hidden" id="edit-product-id">
+
+            <div class="form-group">
+                <label>Tên sản phẩm</label>
+                <input id="product-name" required placeholder="Tên sản phẩm">
+            </div>
+
+            <div class="form-group">
+                <label>Danh mục</label>
+                <input id="product-category" required placeholder="Ví dụ: Áo, Váy, Quần">
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Giá bán (VNĐ)</label>
+                    <input type="number" id="product-price" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Số lượng tồn kho</label>
+                    <input type="number" id="product-stock" min="0" step="1" required>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label>Đường dẫn hình ảnh</label>
+                <input id="product-image" placeholder="https://...">
+            </div>
+
+            <button type="submit" class="btn">
+                Lưu sản phẩm
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     MODAL CHI TIẾT ĐƠN HÀNG
+===================================== -->
+
+<div class="modal" id="order-modal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h3>Chi tiết đơn hàng</h3>
+            <button class="close-modal" id="close-order-modal">×</button>
+        </div>
+
+        <div id="order-detail"></div>
+
+    </div>
+
+</div>
+
+
+<div id="admin-toast"></div>
+
+
+<script>
+"use strict";
+
+/* =====================================
+   1. CẤU HÌNH VÀ LOCAL STORAGE
+===================================== */
+
+const KEYS = {
+    products: "fashion_products",
+    cart: "fashion_cart",
+    orders: "fashion_orders",
+    history: "fashion_inventory_history"
+};
+
+const defaultProducts = [
+    {
+        id: 1,
+        name: "Áo sơ mi nữ thanh lịch",
+        price: 250000,
+        image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?w=600",
+        stock: 20,
+        category: "Áo"
+    },
+    {
+        id: 2,
+        name: "Váy nữ thời trang",
+        price: 450000,
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600",
+        stock: 15,
+        category: "Váy"
+    },
+    {
+        id: 3,
+        name: "Áo khoác nữ hiện đại",
+        price: 520000,
+        image: "https://images.unsplash.com/photo-1548126032-079a0fb0099d?w=600",
+        stock: 12,
+        category: "Áo khoác"
+    },
+    {
+        id: 4,
+        name: "Quần jean nữ",
+        price: 350000,
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600",
+        stock: 18,
+        category: "Quần"
+    },
+    {
+        id: 5,
+        name: "Túi xách nữ cao cấp",
+        price: 390000,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",
+        stock: 10,
+        category: "Phụ kiện"
+    },
+    {
+        id: 6,
+        name: "Áo thun basic",
+        price: 180000,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600",
+        stock: 25,
+        category: "Áo"
+    },
+    {
+        id: 7,
+        name: "Giày sneaker thời trang",
+        price: 650000,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",
+        stock: 8,
+        category: "Giày"
+    },
+    {
+        id: 8,
+        name: "Váy dự tiệc",
+        price: 580000,
+        image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=600",
+        stock: 7,
+        category: "Váy"
+    }
+];
+
+function loadData(key, fallback) {
+    try {
+        const data = localStorage.getItem(key);
+        return data === null ? fallback : JSON.parse(data);
+    } catch {
+        return fallback;
+    }
+}
+
+function saveData(key, data) {
+    localStorage.setItem(key, JSON.stringify(data));
+}
+
+let products = loadData(KEYS.products, null);
+let orders = loadData(KEYS.orders, []);
+let history = loadData(KEYS.history, []);
+
+if (!Array.isArray(products)) products = defaultProducts;
+if (!Array.isArray(orders)) orders = [];
+if (!Array.isArray(history)) history = [];
+
+saveData(KEYS.products, products);
+
+
+/* =====================================
+   2. HÀM TIỆN ÍCH
+===================================== */
+
+function money(value) {
+    return Number(value || 0).toLocaleString("vi-VN") + "đ";
+}
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[c]);
+}
+
+function getProduct(id) {
+    return products.find(p => String(p.id) === String(id));
+}
+
+function notify(message) {
+    const toast = document.getElementById("admin-toast");
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(notify.timer);
+
+    notify.timer = setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+function formatDate(date) {
+    if (!date) return "-";
+
+    const d = new Date(date);
+
+    if (isNaN(d.getTime())) return "-";
+
+    return d.toLocaleDateString("vi-VN");
+}
+
+function statusClass(status) {
+    if (status === "Đã giao") return "status-green";
+    if (status === "Đã hủy") return "status-red";
+    if (status === "Chờ xác nhận") return "status-orange";
+    return "status-blue";
+}
+
+function getOrderStatus(order) {
+    return order.status || "Chờ xác nhận";
+}
+
+function getOrderTotal(order) {
+    return Number(order.total) ||
+        Number(order.subtotal) || 0;
+}
+
+
+/* =====================================
+   3. ĐĂNG NHẬP
+===================================== */
+
+// Tài khoản demo.
+// Không sử dụng cách này làm bảo mật cho website thật.
+const ADMIN_USERNAME = "admin";
+const ADMIN_PASSWORD = "123456";
+
+const loginScreen = document.getElementById("login-screen");
+const adminScreen = document.getElementById("admin-screen");
+
+function showAdmin() {
+    loginScreen.style.display = "none";
+    adminScreen.style.display = "block";
+
+    refreshAll();
+}
+
+document.getElementById("login-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (
+        username === ADMIN_USERNAME &&
+        password === ADMIN_PASSWORD
+    ) {
+        sessionStorage.setItem("fashion_admin_logged_in", "true");
+
+        document.getElementById("login-error").textContent = "";
+
+        showAdmin();
+    } else {
+        document.getElementById("login-error").textContent =
+            "Tên đăng nhập hoặc mật khẩu không chính xác!";
+    }
+});
+
+document.getElementById("logout-btn").addEventListener("click", function() {
+    sessionStorage.removeItem("fashion_admin_logged_in");
+
+    adminScreen.style.display = "none";
+    loginScreen.style.display = "flex";
+
+    document.getElementById("password").value = "";
+});
+
+if (sessionStorage.getItem("fashion_admin_logged_in") === "true") {
+    showAdmin();
+}
+
+
+/* =====================================
+   4. CHUYỂN TRANG
+===================================== */
+
+const pageTitles = {
+    dashboard: "Tổng quan",
+    products: "Quản lý sản phẩm",
+    inventory: "Quản lý kho hàng",
+    orders: "Quản lý đơn hàng",
+    revenue: "Thống kê doanh thu"
+};
+
+function showPage(page) {
+    document.querySelectorAll(".page").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.querySelectorAll(".menu-item[data-page]").forEach(item => {
+        item.classList.remove("active");
+    });
+
+    const target = document.getElementById("page-" + page);
+
+    if (!target) return;
+
+    target.classList.add("active");
+
+    const menu = document.querySelector(
+        '.menu-item[data-page="' + page + '"]'
+    );
+
+    if (menu) menu.classList.add("active");
+
+    document.getElementById("page-title").textContent =
+        pageTitles[page] || "Quản trị";
+
+    document.getElementById("sidebar").classList.remove("open");
+
+    refreshAll();
+}
+
+document.querySelectorAll(".menu-item[data-page]").forEach(item => {
+    item.addEventListener("click", function() {
+        showPage(this.dataset.page);
+    });
+});
+
+document.getElementById("mobile-menu").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.toggle("open");
+});
+
+document.getElementById("view-store").addEventListener("click", () => {
+    window.open("index.html", "_blank");
+});
+
+
+/* =====================================
+   5. DASHBOARD
+===================================== */
+
+function renderDashboard() {
+    const totalProducts = products.length;
+
+    const totalOrders = orders.length;
+
+    const totalStock = products.reduce(
+        (sum, p) => sum + Number(p.stock || 0), 0
+    );
+
+    const validOrders = orders.filter(
+        order => getOrderStatus(order) !== "Đã hủy"
+    );
+
+    const revenue = validOrders.reduce(
+        (sum, order) => sum + getOrderTotal(order), 0
+    );
+
+    document.getElementById("stat-products").textContent = totalProducts;
+    document.getElementById("stat-orders").textContent = totalOrders;
+    document.getElementById("stat-stock").textContent = totalStock;
+    document.getElementById("stat-revenue").textContent = money(revenue);
+
+    // Đơn hàng gần đây
+    const recent = [...orders].reverse().slice(0, 5);
+
+    document.getElementById("recent-orders").innerHTML =
+        recent.length ? recent.map(order => `
+            <tr>
+                <td>${safe(order.id)}</td>
+                <td>${safe(order.customer?.name || "Khách hàng")}</td>
+                <td>${money(getOrderTotal(order))}</td>
+                <td>
+                    <span class="status ${statusClass(getOrderStatus(order))}">
+                        ${safe(getOrderStatus(order))}
+                    </span>
+                </td>
+                <td>${formatDate(order.createdAt)}</td>
+            </tr>
+        `).join("") : `
+            <tr><td colspan="5" class="empty-message">Chưa có đơn hàng.</td></tr>
+        `;
+
+    // Sản phẩm sắp hết
+    const lowProducts = products
+        .filter(p => Number(p.stock) <= 5)
+        .sort((a, b) => a.stock - b.stock);
+
+    document.getElementById("low-stock").innerHTML =
+        lowProducts.length ? lowProducts.map(p => `
+            <tr>
+                <td>${safe(p.name)}</td>
+                <td>${money(p.price)}</td>
+                <td>
+                    <span class="status status-orange">
+                        ${Number(p.stock)} sản phẩm
+                    </span>
+                </td>
+            </tr>
+        `).join("") : `
+            <tr><td colspan="3" class="empty-message">Không có sản phẩm sắp hết hàng.</td></tr>
+        `;
+}
+
+
+/* =====================================
+   6. QUẢN LÝ SẢN PHẨM
+===================================== */
+
+function renderProducts(keyword = "") {
+    const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(keyword.toLowerCase())
+    );
+
+    document.getElementById("product-table").innerHTML =
+        filtered.length ? filtered.map(p => `
+            <tr>
+                <td>
+                    <img
+                        src="${safe(p.image)}"
+                        alt="${safe(p.name)}"
+                        onerror="this.src='https://placehold.co/100x100?text=Product'"
+                    >
+                </td>
+
+                <td><strong>${safe(p.name)}</strong></td>
+                <td>${safe(p.category)}</td>
+                <td>${money(p.price)}</td>
+                <td>${Number(p.stock)}</td>
+
+                <td>
+                    <button
+                        class="btn btn-small btn-orange"
+                        onclick="editProduct('${safe(p.id)}')"
+                    >Sửa</button>
+
+                    <button
+                        class="btn btn-small btn-red"
+                        onclick="removeProduct('${safe(p.id)}')"
+                    >Xóa</button>
+                </td>
+            </tr>
+        `).join("") : `
+            <tr><td colspan="6" class="empty-message">Không tìm thấy sản phẩm.</td></tr>
+        `;
+}
+
+document.getElementById("product-search").addEventListener("input", function() {
+    renderProducts(this.value);
+});
+
+const productModal = document.getElementById("product-modal");
+
+function openProductModal() {
+    document.getElementById("product-form").reset();
+    document.getElementById("edit-product-id").value = "";
+    document.getElementById("modal-title").textContent = "Thêm sản phẩm";
+    productModal.classList.add("show");
+}
+
+document.getElementById("add-product-btn").addEventListener("click", openProductModal);
+
+document.getElementById("close-modal").addEventListener("click", () => {
+    productModal.classList.remove("show");
+});
+
+function editProduct(id) {
+    const p = getProduct(id);
+
+    if (!p) return;
+
+    document.getElementById("edit-product-id").value = p.id;
+    document.getElementById("product-name").value = p.name;
+    document.getElementById("product-category").value = p.category || "";
+    document.getElementById("product-price").value = p.price;
+    document.getElementById("product-stock").value = p.stock;
+    document.getElementById("product-image").value = p.image || "";
+
+    document.getElementById("modal-title").textContent = "Cập nhật sản phẩm";
+
+    productModal.classList.add("show");
+}
+
+document.getElementById("product-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("edit-product-id").value;
+
+    const name = document.getElementById("product-name").value.trim();
+    const category = document.getElementById("product-category").value.trim();
+    const price = Number(document.getElementById("product-price").value);
+    const stock = Number(document.getElementById("product-stock").value);
+    const image = document.getElementById("product-image").value.trim()
+        || "https://placehold.co/400x400?text=Product";
+
+    if (!name || !category || price < 0 || stock < 0 ||
+        !Number.isFinite(price) || !Number.isInteger(stock)) {
+        notify("Vui lòng nhập thông tin sản phẩm hợp lệ!");
+        return;
+    }
+
+    if (id) {
+        const product = getProduct(id);
+
+        if (!product) return;
+
+        product.name = name;
+        product.category = category;
+        product.price = price;
+        product.stock = stock;
+        product.image = image;
+
+        notify("Cập nhật sản phẩm thành công!");
+    } else {
+        products.push({
+            id: Date.now(),
+            name,
+            category,
+            price,
+            stock,
+            image
+        });
+
+        notify("Thêm sản phẩm thành công!");
+    }
+
+    saveData(KEYS.products, products);
+
+    productModal.classList.remove("show");
+
+    this.reset();
+
+    refreshAll();
+});
+
+function removeProduct(id) {
+    const product = getProduct(id);
+
+    if (!product) return;
+
+    const hasOrder = orders.some(order =>
+        getOrderStatus(order) !== "Đã hủy" &&
+        (order.items || []).some(item =>
+            String(item.productId ?? item.id) === String(id)
+        )
+    );
+
+    if (hasOrder) {
+        notify("Sản phẩm có trong đơn hàng, không thể xóa!");
+        return;
+    }
+
+    if (!confirm("Bạn có chắc chắn muốn xóa sản phẩm này?")) return;
+
+    products = products.filter(p => String(p.id) !== String(id));
+
+    saveData(KEYS.products, products);
+
+    refreshAll();
+
+    notify("Đã xóa sản phẩm!");
+}
+
+
+/* =====================================
+   7. QUẢN LÝ NHẬP / XUẤT KHO
+===================================== */
+
+function renderInventory() {
+    const totalStock = products.reduce(
+        (sum, p) => sum + Number(p.stock || 0), 0
+    );
+
+    const low = products.filter(
+        p => Number(p.stock) > 0 && Number(p.stock) <= 5
+    ).length;
+
+    const empty = products.filter(
+        p => Number(p.stock) === 0
+    ).length;
+
+    document.getElementById("inventory-products").textContent = products.length;
+    document.getElementById("inventory-stock").textContent = totalStock;
+    document.getElementById("inventory-low").textContent = low;
+    document.getElementById("inventory-empty").textContent = empty;
+
+    // Danh sách lựa chọn
+    document.getElementById("inventory-product").innerHTML =
+        `<option value="">Chọn sản phẩm</option>` +
+        products.map(p => `
+            <option value="${safe(p.id)}">
+                ${safe(p.name)} - Tồn: ${Number(p.stock)}
+            </option>
+        `).join("");
+
+    // Tình trạng kho
+    document.getElementById("inventory-table").innerHTML =
+        products.map(p => {
+            let status = "Còn hàng";
+            let cls = "status-green";
+
+            if (Number(p.stock) === 0) {
+                status = "Hết hàng";
+                cls = "status-red";
+            } else if (Number(p.stock) <= 5) {
+                status = "Sắp hết";
+                cls = "status-orange";
+            }
+
+            return `
+                <tr>
+                    <td>${safe(p.name)}</td>
+                    <td>${Number(p.stock)}</td>
+                    <td><span class="status ${cls}">${status}</span></td>
+                </tr>
+            `;
+        }).join("");
+
+    // Lịch sử kho
+    document.getElementById("inventory-history").innerHTML =
+        history.length ? [...history].reverse().map(h => `
+            <tr>
+                <td>${formatDate(h.date)}</td>
+                <td>${safe(h.productName)}</td>
+                <td>
+                    <span class="status ${h.type === "Nhập kho" ? "status-green" : "status-orange"}">
+                        ${safe(h.type)}
+                    </span>
+                </td>
+                <td>${Number(h.quantity)}</td>
+                <td>${safe(h.note || "-")}</td>
+            </tr>
+        `).join("") : `
+            <tr><td colspan="5" class="empty-message">Chưa có lịch sử kho.</td></tr>
+        `;
+}
+
+document.getElementById("inventory-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const id = document.getElementById("inventory-product").value;
+    const type = document.getElementById("inventory-type").value;
+    const quantity = Number(document.getElementById("inventory-quantity").value);
+    const note = document.getElementById("inventory-note").value.trim();
+
+    const product = getProduct(id);
+
+    if (!product || !Number.isInteger(quantity) || quantity <= 0) {
+        notify("Thông tin nhập xuất kho không hợp lệ!");
+        return;
+    }
+
+    if (type === "import") {
+        product.stock = Number(product.stock) + quantity;
+    } else {
+        if (quantity > Number(product.stock)) {
+            notify("Số lượng xuất vượt quá tồn kho!");
+            return;
+        }
+
+        product.stock = Number(product.stock) - quantity;
+    }
+
+    history.push({
+        id: Date.now(),
+        productId: product.id,
+        productName: product.name,
+        type: type === "import" ? "Nhập kho" : "Xuất kho",
+        quantity,
+        note,
+        date: new Date().toISOString()
+    });
+
+    saveData(KEYS.products, products);
+    saveData(KEYS.history, history);
+
+    this.reset();
+
+    refreshAll();
+
+    notify("Thao tác kho hàng thành công!");
+});
+
+
+/* =====================================
+   8. QUẢN LÝ ĐƠN HÀNG
+===================================== */
+
+function renderOrders(keyword = "") {
+    const filtered = [...orders].reverse().filter(order => {
+        const name = order.customer?.name || "";
+        const id = order.id || "";
+
+        return (
+            id.toLowerCase().includes(keyword.toLowerCase()) ||
+            name.toLowerCase().includes(keyword.toLowerCase())
+        );
+    });
+
+    document.getElementById("order-table").innerHTML =
+        filtered.length ? filtered.map(order => `
+            <tr>
+                <td><strong>${safe(order.id)}</strong></td>
+                <td>${safe(order.customer?.name || "Khách hàng")}</td>
+                <td>${safe(order.customer?.phone || "-")}</td>
+                <td>${money(getOrderTotal(order))}</td>
+                <td>${safe(order.payment || "-")}</td>
+                <td>
+                    <span class="status ${statusClass(getOrderStatus(order))}">
+                        ${safe(getOrderStatus(order))}
+                    </span>
+                </td>
+                <td>${formatDate(order.createdAt)}</td>
+                <td>
+                    <button
+                        class="btn btn-small"
+                        onclick="viewOrder('${safe(order.id)}')"
+                    >Chi tiết</button>
+                </td>
+            </tr>
+        `).join("") : `
+            <tr><td colspan="8" class="empty-message">Chưa có đơn hàng.</td></tr>
+        `;
+}
+
+document.getElementById("order-search").addEventListener("input", function() {
+    renderOrders(this.value);
+});
+
+function viewOrder(id) {
+    const order = orders.find(o => String(o.id) === String(id));
+
+    if (!order) return;
+
+    const items = order.items || [];
+
+    const itemRows = items.map(item => {
+        const name = item.productName || item.name || "Sản phẩm";
+        const quantity = Number(item.quantity || 0);
+        const price = Number(item.price || 0);
+        const total = Number(item.total) || price * quantity;
+
+        return `
+            <tr>
+                <td>${safe(name)}</td>
+                <td>${quantity}</td>
+                <td>${money(price)}</td>
+                <td>${money(total)}</td>
+            </tr>
+        `;
+    }).join("");
+
+    const modal = document.getElementById("order-modal");
+
+    document.getElementById("order-detail").innerHTML = `
+        <p><strong>Mã đơn:</strong> ${safe(order.id)}</p>
+        <p><strong>Khách hàng:</strong> ${safe(order.customer?.name || "-")}</p>
+        <p><strong>Số điện thoại:</strong> ${safe(order.customer?.phone || "-")}</p>
+        <p><strong>Địa chỉ:</strong> ${safe(order.customer?.address || "-")}</p>
+        <p><strong>Phương thức thanh toán:</strong> ${safe(order.payment || "-")}</p>
+        <p><strong>Ghi chú:</strong> ${safe(order.note || "-")}</p>
+        <p><strong>Trạng thái:</strong> ${safe(getOrderStatus(order))}</p>
+
+        <div class="table-wrapper" style="margin:18px 0;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>SL</th>
+                        <th>Đơn giá</th>
+                        <th>Thành tiền</th>
+                    </tr>
+                </thead>
+                <tbody>${itemRows}</tbody>
+            </table>
+        </div>
+
+        <p><strong>Tạm tính:</strong> ${money(order.subtotal)}</p>
+        <p><strong>Phí vận chuyển:</strong> ${money(order.shippingFee)}</p>
+        <h3 style="color:#1677e8;margin:12px 0;">
+            Tổng tiền: ${money(getOrderTotal(order))}
+        </h3>
+
+        <div class="form-group">
+            <label>Cập nhật trạng thái đơn hàng</label>
+            <select id="change-order-status">
+                ${["Chờ xác nhận", "Đang xử lý", "Đang giao", "Đã giao", "Đã hủy"].map(s => `
+                    <option value="${s}" ${getOrderStatus(order) === s ? "selected" : ""}>
+                        ${s}
+                    </option>
+                `).join("")}
+            </select>
+        </div>
+
+        <button
+            class="btn"
+            style="width:100%;"
+            onclick="updateOrderStatus('${safe(order.id)}')"
+        >
+            Lưu trạng thái
+        </button>
+    `;
+
+    modal.classList.add("show");
+}
+
+document.getElementById("close-order-modal").addEventListener("click", () => {
+    document.getElementById("order-modal").classList.remove("show");
+});
+
+function updateOrderStatus(id) {
+    const order = orders.find(o => String(o.id) === String(id));
+
+    if (!order) return;
+
+    const newStatus = document.getElementById("change-order-status").value;
+    const oldStatus = getOrderStatus(order);
+
+    if (oldStatus === "Đã hủy" || oldStatus === "Đã giao") {
+        notify("Đơn hàng đã kết thúc, không thể thay đổi trạng thái!");
+        return;
+    }
+
+    if (newStatus === "Đã hủy") {
+        if (!confirm("Bạn có chắc chắn muốn hủy đơn hàng này?")) return;
+
+        // Hoàn lại tồn kho
+        (order.items || []).forEach(item => {
+            const productId = item.productId ?? item.id;
+            const product = getProduct(productId);
+
+            if (product) {
+                product.stock += Number(item.quantity || 0);
+            }
+        });
+    }
+
+    order.status = newStatus;
+
+    saveData(KEYS.products, products);
+    saveData(KEYS.orders, orders);
+
+    document.getElementById("order-modal").classList.remove("show");
+
+    refreshAll();
+
+    notify("Đã cập nhật trạng thái đơn hàng!");
+}
+
+
+/* =====================================
+   9. THỐNG KÊ DOANH THU
+===================================== */
+
+function renderRevenue() {
+    const validOrders = orders.filter(
+        o => getOrderStatus(o) !== "Đã hủy"
+    );
+
+    const deliveredOrders = orders.filter(
+        o => getOrderStatus(o) === "Đã giao"
+    );
+
+    const cancelledOrders = orders.filter(
+        o => getOrderStatus(o) === "Đã hủy"
+    );
+
+    const totalRevenue = validOrders.reduce(
+        (sum, o) => sum + getOrderTotal(o), 0
+    );
+
+    const deliveredRevenue = deliveredOrders.reduce(
+        (sum, o) => sum + getOrderTotal(o), 0
+    );
+
+    document.getElementById("revenue-total").textContent =
+        money(totalRevenue);
+
+    document.getElementById("revenue-delivered").textContent =
+        money(deliveredRevenue);
+
+    document.getElementById("revenue-count").textContent =
+        deliveredOrders.length;
+
+    document.getElementById("revenue-cancelled").textContent =
+        cancelledOrders.length;
+
+    // Bảng đơn hàng
+    document.getElementById("revenue-table").innerHTML =
+        [...orders].reverse().map(order => `
+            <tr>
+                <td>${safe(order.id)}</td>
+                <td>${safe(order.customer?.name || "-")}</td>
+                <td>${formatDate(order.createdAt)}</td>
+                <td>
+                    <span class="status ${statusClass(getOrderStatus(order))}">
+                        ${safe(getOrderStatus(order))}
+                    </span>
+                </td>
+                <td>${money(getOrderTotal(order))}</td>
+            </tr>
+        `).join("") || `
+            <tr><td colspan="5" class="empty-message">Chưa có dữ liệu.</td></tr>
+        `;
+
+    // Biểu đồ 7 ngày
+    const days = [];
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date();
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() - i);
+
+        const nextDate = new Date(date);
+        nextDate.setDate(nextDate.getDate() + 1);
+
+        const amount = validOrders
+            .filter(order => {
+                const orderDate = new Date(order.createdAt);
+
+                return order.createdAt &&
+                    orderDate >= date &&
+                    orderDate < nextDate;
+            })
+            .reduce((sum, order) => sum + getOrderTotal(order), 0);
+
+        days.push({
+            label: date.toLocaleDateString("vi-VN", {
+                day: "2-digit",
+                month: "2-digit"
+            }),
+            amount
+        });
+    }
+
+    const max = Math.max(...days.map(d => d.amount), 1);
+
+    document.getElementById("revenue-chart").innerHTML =
+        days.map(day => {
+            const height = day.amount > 0
+                ? Math.max(5, day.amount / max * 160)
+                : 3;
+
+            return `
+                <div class="chart-column">
+                    <small>${day.amount > 0 ? money(day.amount) : "0đ"}</small>
+                    <div
+                        class="chart-bar"
+                        style="height:${height}px"
+                        title="${money(day.amount)}"
+                    ></div>
+                    <span>${day.label}</span>
+                </div>
+            `;
+        }).join("");
+}
+
+
+/* =====================================
+   10. CẬP NHẬT TOÀN BỘ GIAO DIỆN
+===================================== */
+
+function refreshAll() {
+    products = loadData(KEYS.products, defaultProducts);
+    orders = loadData(KEYS.orders, []);
+    history = loadData(KEYS.history, []);
+
+    if (!Array.isArray(products)) products = defaultProducts;
+    if (!Array.isArray(orders)) orders = [];
+    if (!Array.isArray(history)) history = [];
+
+    renderDashboard();
+    renderProducts(document.getElementById("product-search").value);
+    renderInventory();
+    renderOrders(document.getElementById("order-search").value);
+    renderRevenue();
+}
+
+
+/* =====================================
+   11. KHỞI ĐỘNG
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+    console.log("Fashion Store Admin đã sẵn sàng!");
+
+    if (sessionStorage.getItem("fashion_admin_logged_in") === "true") {
+        showAdmin();
+    }
+});
+
+</script>
+
 </body>
 </html>
